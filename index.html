@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A little something lovely for pets is on its way. Meet Ginly Tails, opening soon."
+    />
+    <meta name="theme-color" content="#fffaf5" />
+    <title>Ginly Tails — Health Skin Happy Pets</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #514747;
+        --muted: #8e7f7a;
+        --coral: #e88e83;
+        --coral-dark: #cb7069;
+        --cream: #fffaf5;
+        --pink: #f9e6e1;
+        --green: #e8eee1;
+        --yellow: #f8edc8;
+        --blue: #e8eef2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        position: relative;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      .paw {
+        position: absolute;
+        z-index: -1;
+        width: var(--size, 68px);
+        height: var(--size, 68px);
+        color: var(--paw-color, #eacdc2);
+        opacity: var(--opacity, 0.19);
+        transform: rotate(var(--turn, 0deg));
+        pointer-events: none;
+      }
+
+      .paw svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+
+      .paw-one { top: 8%; left: 8%; --size: 72px; --turn: -25deg; --opacity: .18; }
+      .paw-two { top: 13%; right: 12%; --size: 43px; --turn: 19deg; --paw-color: #cbd9c1; --opacity: .23; }
+      .paw-three { top: 40%; left: 3%; --size: 46px; --turn: 14deg; --paw-color: #e8d8a9; --opacity: .22; }
+      .paw-four { top: 56%; right: 4%; --size: 86px; --turn: 29deg; --opacity: .15; }
+      .paw-five { bottom: 13%; left: 15%; --size: 42px; --turn: -16deg; --paw-color: #cbd9c1; --opacity: .2; }
+      .paw-six { bottom: 8%; right: 17%; --size: 60px; --turn: -21deg; --paw-color: #e8d8a9; --opacity: .18; }
+      .paw-seven { top: 76%; left: 43%; --size: 34px; --turn: 32deg; --opacity: .14; }
+      .paw-eight { top: 27%; left: 22%; --size: 28px; --turn: -8deg; --paw-color: #cbd9c1; --opacity: .14; }
+
+      .topbar,
+      .footer {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 29px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--pink);
+        color: var(--coral-dark);
+      }
+
+      .brand-mark svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      .top-note {
+        color: var(--muted);
+        font-size: 0.83rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      main {
+        display: grid;
+        width: min(1120px, calc(100% - 48px));
+        flex: 1;
+        align-items: center;
+        margin-inline: auto;
+        padding-block: 34px 62px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 0.92fr;
+        align-items: center;
+        gap: clamp(42px, 8vw, 106px);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 510px;
+        padding-block: 18px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 22px;
+        color: var(--coral-dark);
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.35rem, 6.8vw, 6.1rem);
+        font-weight: 500;
+        letter-spacing: -0.075em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: var(--coral-dark);
+        font-style: italic;
+      }
+
+      .intro {
+        max-width: 410px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      .launch-note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 31px;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+
+      .launch-icon {
+        display: grid;
+        width: 41px;
+        height: 41px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #f0dfd7;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--coral-dark);
+        font-size: 1.15rem;
+      }
+
+      .launch-note small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 450;
+      }
+
+      .art-wrap {
+        position: relative;
+        width: min(100%, 440px);
+        justify-self: center;
+      }
+
+      .art {
+        position: relative;
+        display: grid;
+        aspect-ratio: 1 / 1.02;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(151, 119, 105, 0.08);
+        border-radius: 49% 51% 47% 53% / 44% 45% 55% 56%;
+        background:
+          radial-gradient(ellipse at 50% 80%, rgba(255,255,255,.62) 0 28%, transparent 29%),
+          var(--pink);
+        box-shadow: 0 25px 70px rgba(125, 87, 72, 0.08);
+      }
+
+      .art::before,
+      .art::after {
+        position: absolute;
+        border: 1px solid rgba(203, 112, 105, 0.13);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .art::before {
+        inset: 18px;
+      }
+
+      .art::after {
+        inset: 31px;
+        border-style: dashed;
+        border-color: rgba(203, 112, 105, 0.11);
+      }
+
+      .sun {
+        position: absolute;
+        top: 13%;
+        right: 15%;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--yellow);
+      }
+
+      .cloud {
+        position: absolute;
+        top: 25%;
+        left: 12%;
+        width: 61px;
+        height: 19px;
+        border-radius: 20px;
+        background: rgba(255,255,255,.72);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        position: absolute;
+        bottom: 5px;
+        border-radius: 50%;
+        background: inherit;
+        content: "";
+      }
+
+      .cloud::before { left: 10px; width: 25px; height: 25px; }
+      .cloud::after { left: 29px; width: 19px; height: 19px; }
+
+      .pet-circle {
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        display: grid;
+        width: 205px;
+        height: 205px;
+        place-items: center;
+        border: 8px solid rgba(255,255,255,.66);
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 14px 35px rgba(94, 103, 78, 0.12);
+        transform: translateX(-50%);
+      }
+
+      .pet {
+        position: relative;
+        z-index: 1;
+        margin-top: 16px;
+        font-size: 8.15rem;
+        line-height: 1;
+        filter: drop-shadow(0 8px 3px rgba(88, 75, 64, 0.08));
+      }
+
+      .pet-buddy {
+        position: absolute;
+        right: 13%;
+        bottom: 16%;
+        display: grid;
+        width: 91px;
+        height: 91px;
+        place-items: center;
+        border: 5px solid rgba(255,255,255,.75);
+        border-radius: 50%;
+        background: var(--yellow);
+        font-size: 3.8rem;
+        box-shadow: 0 12px 25px rgba(94, 82, 57, 0.1);
+        transform: rotate(9deg);
+      }
+
+      .float-paw {
+        position: absolute;
+        top: 17%;
+        left: 17%;
+        width: 43px;
+        height: 43px;
+        color: var(--coral);
+        transform: rotate(-17deg);
+      }
+
+      .float-paw svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+
+      .tag {
+        position: absolute;
+        z-index: 2;
+        padding: 11px 16px;
+        border: 1px solid rgba(151, 119, 105, 0.08);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 8px 25px rgba(102, 79, 65, 0.08);
+        color: var(--ink);
+        font-size: 0.8rem;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .tag-one { top: 20%; right: -7%; transform: rotate(5deg); }
+      .tag-two { bottom: 20%; left: -9%; transform: rotate(-5deg); }
+      .art-caption {
+        position: absolute;
+        right: 0;
+        bottom: 7%;
+        left: 0;
+        color: #8c7770;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1rem;
+        font-style: italic;
+        text-align: center;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding-block: 20px 25px;
+        border-top: 1px solid rgba(133, 108, 99, 0.12);
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .footer-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .footer-note span {
+        color: var(--coral-dark);
+      }
+
+      @media (max-width: 760px) {
+        .topbar,
+        .footer,
+        main {
+          width: min(100% - 38px, 540px);
+        }
+
+        .topbar { padding-block: 21px; }
+        .top-note { font-size: 0.72rem; }
+
+        main {
+          padding-block: 22px 40px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+
+        .hero-copy {
+          max-width: 520px;
+          padding-block: 0;
+          text-align: center;
+        }
+
+        .eyebrow,
+        .launch-note {
+          justify-content: center;
+        }
+
+        .intro { margin-inline: auto; }
+        h1 { font-size: clamp(3.6rem, 13vw, 5.4rem); }
+        .art-wrap { width: min(78vw, 365px); }
+        .paw-three { left: -3%; }
+        .paw-four { right: -5%; }
+
+        .footer {
+          flex-direction: column;
+          justify-content: center;
+          padding-block: 18px 22px;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .topbar,
+        .footer,
+        main {
+          width: calc(100% - 32px);
+        }
+
+        .brand { font-size: 1.12rem; }
+        .top-note { max-width: 110px; text-align: right; }
+        .tag { padding: 9px 12px; font-size: 0.72rem; }
+        .tag-one { right: -5%; }
+        .tag-two { left: -5%; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .pet-circle { animation: float 4s ease-in-out infinite; }
+
+        @keyframes float {
+          0%, 100% { transform: translate(-50%, 0); }
+          50% { transform: translate(-50%, -7px); }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+      <symbol id="paw-shape" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="66" rx="25" ry="20" />
+        <ellipse cx="20" cy="42" rx="11" ry="15" transform="rotate(-27 20 42)" />
+        <ellipse cx="41" cy="25" rx="11" ry="15" transform="rotate(-8 41 25)" />
+        <ellipse cx="63" cy="25" rx="11" ry="15" transform="rotate(8 63 25)" />
+        <ellipse cx="82" cy="42" rx="11" ry="15" transform="rotate(27 82 42)" />
+      </symbol>
+    </svg>
+
+    <div class="page">
+      <div class="paw paw-one" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-two" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-three" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-four" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-five" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-six" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-seven" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+      <div class="paw paw-eight" aria-hidden="true"><svg><use href="#paw-shape" /></svg></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ginly Tails">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#paw-shape" /></svg>
+          </span>
+          <span>Ginly Tails</span>
+        </a>
+        <span class="top-note">A little more lovely for pets</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <p class="eyebrow">Good things are growing</p>
+            <h1 id="headline">A little<br />more <span>lovely.</span></h1>
+            <p class="intro">
+              We’re gathering the coziest, cutest little things for your very
+              best friends. Our happy place for pets is almost ready.
+            </p>
+            <div class="launch-note">
+              <span class="launch-icon" aria-hidden="true">✿</span>
+              <span>
+                Our doors open soon
+                <small>Until then, give your bestie an extra cuddle.</small>
+              </span>
+            </div>
+          </div>
+
+          <div class="art-wrap" aria-label="A happy puppy and kitten in a garden">
+            <div class="art">
+              <span class="sun" aria-hidden="true"></span>
+              <span class="cloud" aria-hidden="true"></span>
+              <span class="float-paw" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#paw-shape" /></svg>
+              </span>
+              <div class="pet-circle" aria-hidden="true">
+                <span class="pet">🐶</span>
+              </div>
+              <span class="pet-buddy" aria-hidden="true">🐱</span>
+              <span class="art-caption">made for happy little hearts</span>
+            </div>
+            <span class="tag tag-one">♡ made with love</span>
+            <span class="tag tag-two">🐾 treats &amp; treasures</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Ginly Tails</span>
+        <span class="footer-note">Made for the love of little paws <span>♥</span></span>
+      </footer>
+    </div>
+  </body>
+</html>
